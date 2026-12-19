@@ -1,0 +1,16 @@
+# Baseline: leaf-spine fabric with no THz overlay.
+# Placeholder values; change these to match your setup.
+
+topology:
+  num_clusters: 2
+  racks_per_cluster: 8
+  num_spines: 4
+  leaf_spine_link_gbps: 400
+
+thz:
+  enabled: false
+
+trace:
+  file: data/your_trace.csv
+
+output_dir: results/baseline

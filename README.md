@@ -7,6 +7,7 @@ traces to evaluate how much the spine layer can be reduced.
 
 ```
 src/      # Simulation code
+configs/  # Experiment configs (YAML)
 data/     # Workload traces (not committed)
 results/  # Outputs (not committed)
 ```
