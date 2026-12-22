@@ -43,7 +43,7 @@ def connect_leaves_to_spines(graph, link_gbps):
     """Connect every leaf to every spine with a link of the given capacity."""
     for leaf in leaves(graph):
         for spine in spines(graph):
-            graph.add_edge(leaf, spine, capacity_gbps=link_gbps)
+            graph.add_edge(leaf, spine, type="wired", capacity_gbps=link_gbps)
 
 
 def leaves(graph):
