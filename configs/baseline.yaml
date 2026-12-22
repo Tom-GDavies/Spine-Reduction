@@ -6,9 +6,14 @@ topology:
   racks_per_cluster: 8
   num_spines: 4
   leaf_spine_link_gbps: 400
+  layout_file: configs/layouts/example.csv  # rack, x, y, z positions in metres
 
 thz:
   enabled: false
+  link_gbps: 100            # capacity of each THz link
+  radios_per_rack: 1        # max THz links per rack
+  range_m: 10               # max distance for a THz link
+  link_selection: shortest  # how links are chosen: shortest | traffic
 
 trace:
   file: data/your_trace.csv

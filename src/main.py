@@ -9,6 +9,8 @@ from pathlib import Path
 
 import yaml
 
+from topology import build_topology
+
 
 def load_config(path):
     """Read a YAML config file into a dict."""
@@ -19,10 +21,11 @@ def load_config(path):
 def run_experiment(config):
     """Run one simulation using the settings in config."""
     # 1. Build the leaf-spine topology (topology.py)
-    # TODO
+    network = build_topology(config)
 
     # 2. Add the THz overlay if enabled (thz.py)
-    # TODO
+    if config["thz"]["enabled"]:
+        pass
 
     # 3. Load the workload trace as flows (traces.py)
     # TODO
