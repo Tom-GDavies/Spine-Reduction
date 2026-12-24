@@ -16,6 +16,11 @@ thz:
   link_selection: shortest  # how links are chosen: shortest | traffic
 
 trace:
-  file: data/your_trace.csv
+  file: data/atlahs/moe_64gpu.goal  # ATLAHS GOAL trace
+  time_unit_s: 1.0e-9       # GOAL calc times are in nanoseconds (from nsys timestamps)
+
+simulation:
+  latency_s: 2.0e-6         # fixed delay added to every network transfer
+  reconfig_interval_s: 0.01 # how often the THz links are reselected (if thz.enabled)
 
 output_dir: results/baseline

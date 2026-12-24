@@ -1,0 +1,32 @@
+num_ranks 2
+
+rank 0 {
+l1: calc 1000 cpu 0
+l2: send 4096b to 1 tag 0000000001 cpu 0 nic 0
+l2 requires l1
+l3: recv 8192b from 1 tag 0000000002 cpu 0 nic 0
+l3 requires l1
+l4: calc 300 cpu 0
+l4 requires l3
+l5: send 1024b to 1 tag 0000000003 cpu 0 nic 0
+l5 requires l4
+l5 requires l6
+l6: calc 50 cpu 0
+l6 requires l1
+l7: recv 2048b from 1 tag 0000000004 cpu 0 nic 0
+l7 requires l1
+}
+
+rank 1 {
+l1: calc 500 cpu 0
+l2: recv 4096b from 0 tag 0000000001 cpu 0 nic 0
+l2 requires l1
+l3: calc 2000 cpu 0
+l3 requires l2
+l4: send 8192b to 0 tag 0000000002 cpu 0 nic 0
+l4 requires l3
+l5: send 2048b to 0 tag 0000000004 cpu 0 nic 0
+l5 requires l1
+l6: recv 1024b from 0 tag 0000000003 cpu 0 nic 0
+l6 requires l4
+}
