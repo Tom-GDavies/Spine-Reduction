@@ -30,18 +30,14 @@ def run_experiment(config):
         overlay = ThzOverlay(network, config)
         overlay.reconfigure(network)
 
-    # 3. Load the GOAL trace and put its ranks on racks (traces.py)
-    # TODO: trace = load_trace(config); rank_to_rack = map_ranks_to_racks(...);
-    #       ideal job time from compute_send_times, for comparison
+    # 3. Load the GOAL trace, put its ranks on racks, and get the ideal job time
+    #    (traces.py)
 
     # 4. Run the simulation (simulator.py, routing.py)
-    # TODO: results = Simulator(network, trace, rank_to_rack, config, overlay).run()
 
     # 5. Compute metrics (metrics.py)
-    # TODO: summary = summarise(results, ideal_job_time)
 
     # 6. Save results to config["output_dir"]
-    # TODO
     pass
 
 

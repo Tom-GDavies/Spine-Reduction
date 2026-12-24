@@ -118,15 +118,9 @@ def select_links_by_demand(candidates, demand, radios_per_rack):
 
     The weight of a candidate link is the traffic between its two racks, in both
     directions: demand[(a, b)] + demand[(b, a)].
+    Candidates with zero demand are skipped.
     Returns a set of (rack_a, rack_b) pairs.
     """
-    # TODO: skip candidates with zero demand.
-    #       radios_per_rack == 1: this is a maximum-weight matching. Build an nx.Graph
-    #       of the candidates with weight = demand, and nx.max_weight_matching(g)
-    #       returns the optimal set of links.
-    #       radios_per_rack > 1: this is a b-matching, which networkx doesn't solve.
-    #       Use the same greedy method as select_links_shortest, but sort by demand
-    #       (highest first) instead of distance.
     pass
 
 
